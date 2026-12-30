@@ -351,12 +351,12 @@ noscript { display: block; margin: 20px 0; padding: 15px; border: 1px solid var(
         <article class="metric margin-financial"><div class="metric-label">Cost Per Head (CPH)</div><div class="metric-value" id="metric-exec-cph"></div><p class="metric-note">Blended · annual recurring + hiring costs</p></article>
         <article class="metric"><div class="metric-label">FY26 Closing Workforce</div><div class="metric-value" id="metric-exec-workforce"></div><p class="metric-note" id="exec-workforce-note"></p></article>
         <article class="metric margin-financial"><div class="metric-label">Avg Monthly Net Burn</div><div class="metric-value" id="metric-exec-burn"></div><p class="metric-note">FY26 average of monthly operating losses</p></article>
-        <article class="metric" data-runway-only=""><div class="metric-label">Cash Runway</div><div class="metric-value" id="metric-exec-runway"></div><p class="metric-note" id="exec-runway-note">$30.0M / average monthly net burn</p></article>
+        <article class="metric" data-runway-only=""><div class="metric-label">Cash Runway</div><div class="metric-value" id="metric-exec-runway"></div><p class="metric-note" id="exec-runway-note"></p></article>
       </div>
       <p class="controls-note" data-research-only=""><strong>Research memo:</strong> <a href="#research">Microbiome Research Program</a> · <span data-research-headline=""></span> program headline for utilization tracking only.</p>
       <section class="section" id="exec-operating" aria-labelledby="exec-operating-title">
         <div class="section-heading"><div><h2 id="exec-operating-title">FY26 Operating Statement</h2><p>Revenue, COGS, net Opex and the operating bottom line · monthly + FY26.</p></div><span class="chip">$M · USD</span></div>
-        <article class="panel table-panel"><div class="table-wrap" tabindex="0" role="region" aria-label="FY26 monthly revenue, COGS and Opex detail, and operating profit or loss; scroll horizontally"><table class="data-table margin-table" id="exec-operating-table"></table></div><p class="footnote">Operating result = combined Revenue − COGS − net Opex. Marketing Spend is non-headcount Opex at 20% of combined monthly D2C and B2B revenue.<span data-research-only=""> Non-HC R&amp;D Opex is incremental research cash spend only; the research headline memo does not add to Opex.</span> Shared Ops is included in COGS, not counted again in Opex. Monthly net burn = max(0, −operating result); the KPI averages all 12 months, treating profitable months as zero burn.<span data-runway-only=""> Runway = $30.0M / that average monthly burn.</span> These are operating-model estimates, not a cash-flow statement; they exclude working-capital, financing and other cash-flow timing adjustments.<span data-runway-only=""> No modeled burn means runway is not applicable.</span> Invalid edits retain the last valid calculations.</p></article>
+        <article class="panel table-panel"><div class="table-wrap" tabindex="0" role="region" aria-label="FY26 monthly revenue, COGS and Opex detail, and operating profit or loss; scroll horizontally"><table class="data-table margin-table" id="exec-operating-table"></table></div><p class="footnote">Operating result = combined Revenue − COGS − net Opex. Marketing Spend is non-headcount Opex at 20% of combined monthly D2C and B2B revenue.<span data-research-only=""> Non-HC R&amp;D Opex is incremental research cash spend only; the research headline memo does not add to Opex.</span> Shared Ops is included in COGS, not counted again in Opex. Monthly net burn = max(0, −operating result); the KPI averages all 12 months, treating profitable months as zero burn.<span data-runway-only=""> Runway = <span id="exec-starting-cash"></span> / that average monthly burn.</span> These are operating-model estimates, not a cash-flow statement; they exclude working-capital, financing and other cash-flow timing adjustments.<span data-runway-only=""> No modeled burn means runway is not applicable.</span> Invalid edits retain the last valid calculations.</p></article>
       </section>
       <section class="section" id="exec-cash" aria-labelledby="exec-cash-title">
         <div class="section-heading"><div><h2 id="exec-cash-title">FY26 <span data-runway-only="">Cash Runway &amp; </span>Net Burn</h2><p>Modeled <span data-runway-only="">cash outlook and </span>monthly operating losses.</p></div><span class="chip">$M · USD</span></div>
@@ -409,12 +409,12 @@ noscript { display: block; margin: 20px 0; padding: 15px; border: 1px solid var(
           </article>
         </section>
         <section class="section" id="revenue-partner-kits" aria-labelledby="revenue-partner-kits-title">
-          <div class="section-heading"><div><h2 id="revenue-partner-kits-title">B2B: Practitioner Revenue</h2><p>Forecast all Practitioner tests together. Enter combined January kit sales and one set of monthly growth rates. Revenue is kits sold at the blended price.</p></div><span class="chip">Kits / month</span></div>
+          <div class="section-heading"><div><h2 id="revenue-partner-kits-title">B2B Practitioner Forecast</h2><p data-fy26-only="">Forecast all Practitioner tests together. Enter combined January kit sales and one set of monthly growth rates. Revenue is kits sold at the blended price.</p><p data-fy27-only="">January practitioner kit sales match the prior December. Set growth rates from February onward. Revenue uses the current year's blended price.</p></div><span class="chip">Kits / month</span></div>
           <article class="panel table-panel"><div class="table-wrap" tabindex="0" role="region" aria-label="Combined Practitioner kit forecast by month with FY26 totals; scroll horizontally"><table class="data-table margin-table" id="partner-kit-forecast-table"></table></div></article>
           <p class="footnote">February–December growth defaults to 5%. Enter 0% for no growth. Practitioner kits ship in the purchase month and are added to D2C shipments for COGS.</p>
         </section>
         <section class="section" id="revenue-totals" aria-labelledby="revenue-totals-title">
-          <div class="section-heading"><div><h2 id="revenue-totals-title">FY26 Revenue by Source</h2><p>D2C One-Time Tests and Subscriptions, followed by B2B Practitioner Revenue.</p></div><span class="chip">$M · USD</span></div>
+          <div class="section-heading"><div><h2 id="revenue-totals-title">FY26 Revenue by Source</h2><p>D2C One-Time Tests and Subscriptions, followed by the B2B Practitioner Forecast.</p></div><span class="chip">$M · USD</span></div>
           <article class="panel table-panel"><div class="table-wrap" tabindex="0" role="region" aria-label="Revenue by source and total kits shipped by month, quarter and FY26; scroll horizontally"><table class="data-table margin-table" id="revenue-sources-table"></table></div><p class="footnote">D2C subscription revenue is recognized 50% in the purchase month and 50% six months later (e.g., January and July). The delayed revenue and second shipments for July–December purchases fall in FY27 and are excluded from FY26 totals.<span data-fy26-only=""> No prior-year purchases are assumed.</span><span data-fy27-only=""> January–June also includes the remaining 50% of revenue from prior-year July–December subscriptions, at the original purchase price.</span> B2B revenue consists only of Practitioner kit sales. Dashes indicate unavailable values.<span data-fy27-only=""> Y/Y (%) compares each month, quarter, and full year with the same period in the prior year. A dash means either period is incomplete or the prior-year value is zero.</span></p></article>
         </section>
       </form>
@@ -435,7 +435,7 @@ noscript { display: block; margin: 20px 0; padding: 15px; border: 1px solid var(
           <div class="section-heading"><div><h2 id="margin-overview-title">Revenue and Gross Margin</h2><p>Revenue combines D2C and B2B. Edit volumes and pricing in the Revenue tab.</p></div></div>
           <article class="panel table-panel">
             <div class="table-wrap" tabindex="0" role="region" aria-label="Linked monthly revenue, gross margin percentage and month-to-month percentage-point movement; scroll horizontally on smaller screens"><table class="data-table margin-table" id="margin-summary-table"></table></div>
-            <p class="footnote">Partial COGS includes only available costs. Gross margin requires complete COGS and positive, complete revenue. Quarterly and annual margins use period totals, not average percentages. MoM (pts) compares consecutive available monthly margins.<span data-fy27-only=""> Y/Y (pts) is current-year gross margin minus prior-year gross margin for the same month, quarter, or full year. A dash means either margin is unavailable.</span></p>
+            <p class="footnote">Partial COGS includes only available costs. Gross margin requires complete COGS and positive, complete revenue. Quarterly and annual margins use period totals, not average percentages. MoM (pts) compares consecutive available monthly margins.<span data-fy27-only=""> COGS Y/Y (%) compares total costs with the same period last year. A dash means costs are incomplete or prior-year costs were zero. Y/Y (pts) shows the change in gross margin from the same period last year, or a dash if either margin is unavailable.</span></p>
           </article>
         </section>
         <section class="section" id="margin-assumptions" aria-labelledby="margin-assumptions-title">
@@ -836,13 +836,13 @@ noscript { display: block; margin: 20px 0; padding: 15px; border: 1px solid var(
     const oneTimeTests = { key: "oneTimeTests", label: "D2C One-Time Tests", maxCount: maxKitCount * legacyD2cKeys.length };
     const subscriptions = { key: "d2cSubscriptions", label: "D2C Subscriptions", forecastNote: "New subscriptions" };
     const practitionerTests = { key: "practitionerTests", label: "Practitioner Tests", maxCount: maxKitCount * legacyPractitionerKeys.length };
-    const hasLinkedJanuary = key => fiscalYear === 27 && (key === oneTimeTests.key || key === subscriptions.key);
+    const hasLinkedJanuary = key => fiscalYear === 27 && (key === oneTimeTests.key || key === subscriptions.key || key === practitionerTests.key);
     const linkedJanuaryVolume = key => workspaces.get(26).decemberKitVolume(key);
     const subscriptionDelayMonths = 6;
     const subscriptionFollowUpRate = 0.5;
     const kitChannels = [
       { label: "D2C", priceLabel: `${yearLabel} net price`, table: "kit-forecast-table", unitsKey: "d2cUnits", unitsLabel: "Total kits shipped", products: [oneTimeTests, subscriptions] },
-      { label: "Practitioner Revenue", pricingTitle: "B2B: Practitioner Revenue", priceLabel: `${yearLabel} blended price / kit`, table: "partner-kit-forecast-table", unitsKey: "partnerUnits", products: [practitionerTests] }
+      { label: "Practitioner Revenue", pricingTitle: "B2B Practitioner Forecast", priceLabel: `${yearLabel} blended price / kit`, table: "partner-kit-forecast-table", unitsKey: "partnerUnits", products: [practitionerTests] }
     ];
     const kitCategories = kitChannels.flatMap(({ label, products }) =>
       products.map(product => ({ ...product, channel: label })));
@@ -935,7 +935,7 @@ noscript { display: block; margin: 20px 0; padding: 15px; border: 1px solid var(
       { key: "accounting", label: "Accounting", annual: 100000 },
       { key: "compliance", label: "Compliance", monthly: 100000 }
     ];
-    const runwayStartingCash = 30e6;
+    const runwayStartingCash = 33e6;
     const runwayPessimisticBurn = 750000;
     const runwayOptimisticBurn = 400000;
     const monthlyPeriods = months.map((label, month) => ({ label, months: [month] }));
@@ -1526,11 +1526,15 @@ noscript { display: block; margin: 20px 0; padding: 15px; border: 1px solid var(
       byId("margin-assumption-panels").innerHTML = groups.map((title, index) =>
         `<article class="panel"><div class="panel-header"><h3>${escape(title)}</h3><span class="chip${index % 2 ? " pink" : ""}">Editable</span></div><table class="assumption-table"><tbody>${marginFields.filter(field => field.group === index).map(field =>
           `<tr><th scope="row"><label for="margin-${field.key}">${escape(field.label)}</label></th><td>${marginInput(field)}</td></tr>`).join("")}</tbody></table>${index === 3 ? '<p class="controls-note" id="margin-shared-ops-note"></p><p class="controls-note">The default formula excludes one-time hiring costs. This allocation does not change the Opex reclassification.</p>' : ""}</article>`).join("");
-      const overviewRows = { cogs: "COGS", profit: "Gross Profit", margin: "Gross Margin %", marginMovement: "MoM (pts)" };
+      const overviewRows = {
+        cogs: "COGS",
+        ...(fiscalYear === 27 ? { cogsYearOverYear: "COGS Y/Y (%)" } : {}),
+        profit: "Gross Profit", margin: "Gross Margin %", marginMovement: "MoM (pts)"
+      };
       if (fiscalYear === 27) {
         overviewRows.marginYearOverYear = "Y/Y (pts)";
         byId("margin-summary-table").parentElement.setAttribute("aria-label",
-          "Revenue, gross margin, and month-to-month and year-over-year percentage-point movement; scroll horizontally on smaller screens");
+          "Revenue, COGS and year-over-year cost growth, gross profit, and gross margin with monthly and yearly changes in percentage points; scroll horizontally on smaller screens");
       }
       const revenueTotalsHref = workspaceHash(fiscalYear, "revenue-totals");
       byId("margin-summary-table").innerHTML = `${marginHead()}<tbody><tr data-margin-row="revenue"><th scope="row">Revenue<span class="source-assumption"><a href="${revenueTotalsHref}">Linked &middot; Revenue by source</a></span></th></tr>${Object.entries(overviewRows).map(([key, label]) =>
@@ -1769,13 +1773,14 @@ noscript { display: block; margin: 20px 0; padding: 15px; border: 1px solid var(
     }
 
     function renderExecutiveRunway(baseBurn) {
+      byId("exec-starting-cash").textContent = money(runwayStartingCash);
       const runway = byId("metric-exec-runway");
       if (baseBurn > 0) {
         const runwayMonths = runwayStartingCash / baseBurn;
         runway.textContent = `${runwayMonths >= 10000 ? new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 0 }).format(runwayMonths) : counts.format(runwayMonths)} mo`;
         runway.title = `${runwayMonths} months against ${money(runwayStartingCash)} starting cash; constant ${yearLabel} average modeled net burn.`;
         runway.dataset.value = runwayMonths;
-        byId("exec-runway-note").textContent = `$30.0M / ${yearLabel} average monthly net burn`;
+        byId("exec-runway-note").textContent = `${money(runwayStartingCash)} / ${yearLabel} average monthly net burn`;
       } else {
         runway.textContent = "\u2014";
         runway.title = baseBurn === 0 ? "No modeled operating burn; runway is not applicable." : `${yearLabel} operating results are incomplete.`;
@@ -1949,17 +1954,18 @@ noscript { display: block; margin: 20px 0; padding: 15px; border: 1px solid var(
         `<section class="panel" aria-labelledby="${channel.table}-pricing-title"><div class="panel-header"><h3 id="${channel.table}-pricing-title">${escape(channel.pricingTitle ?? channel.label)}</h3><span class="chip">Editable</span></div><table class="assumption-table"><thead><tr><th scope="col">Product</th><th scope="col">${channel.priceLabel}</th></tr></thead><tbody>${channel.products.map(({ key, label }) =>
           `<tr><th scope="row">${escape(label)}${key === subscriptions.key ? '<span class="source-assumption">Annual price per subscription</span>' : ""}</th><td>${revenueInput("price", `${channel.label}, ${label}: ${yearLabel} net price per ${key === subscriptions.key ? "year" : "kit"}`, "$", undefined, maxKitPrice, 0, key)}</td></tr>`).join("")}</tbody></table></section>`).join("");
       for (const channel of kitChannels) {
+        const isD2c = channel.unitsKey === "d2cUnits";
+        const sourceSection = isD2c ? "revenue-kits" : "revenue-partner-kits";
         const rows = channel.products.map(({ key, label, forecastNote, maxCount = maxKitCount }) => {
           const linked = hasLinkedJanuary(key);
           const sourceLink = linked ?
-            `<span class="source-assumption"><a href="${workspaceHash(26, "revenue-kits")}">January linked &middot; December FY26</a></span>` : "";
+            `<span class="source-assumption"><a href="${workspaceHash(26, sourceSection)}">January linked &middot; December FY26</a></span>` : "";
           const januaryInput = linked ? "" :
             `<td>${revenueInput("january", `${channel.label}, ${label}: January ${forecastNote?.toLowerCase() ?? "kits sold"}`, "count", undefined, maxCount, 0, key)}</td>`;
           return `<tr data-kit-forecast="${key}" class="subtotal-row"><th scope="row">${escape(label)}${forecastNote ? `<span class="source-assumption">${escape(forecastNote)}</span>` : ""}${sourceLink}</th>${januaryInput}</tr>
            <tr class="forecast-input-row"><th scope="row">${escape(label)} MoM growth %</th>${months.map((month, index) => index === 0 ? marginCell(null, "percentage", monthlyPeriods[index]) :
              `<td data-period="${month}">${revenueInput("growth", `${channel.label}, ${label}: ${month} MoM growth`, "%", index, maxKitGrowth, -100, key)}</td>`).join("")}<td class="annual-total-column" data-period="${annualPeriod.label}" aria-label="Not applicable"></td></tr>`;
         });
-        const isD2c = channel.unitsKey === "d2cUnits";
         const carryover = fiscalYear === 27 && isD2c ?
           '<tr class="memo-row" data-subscription-carryover="kits"><th scope="row">FY26 follow-up kits<span class="source-assumption">Included in total kits shipped</span></th></tr>' : "";
         const totalNote = isD2c ?
@@ -2080,6 +2086,12 @@ noscript { display: block; margin: 20px 0; padding: 15px; border: 1px solid var(
       return lastRevenueResult ? sumComplete(period.months.map(month => lastRevenueResult.series[key][month])) : null;
     }
 
+    function yearOverYearPercent(current, prior) {
+      if (current === null || !(prior > 0)) return null;
+      const change = (current / prior - 1) * 100;
+      return Number.isFinite(change) && Math.abs(change) <= Number.MAX_SAFE_INTEGER / 100 ? change : null;
+    }
+
     function renderRevenueYearOverYear() {
       const priorYear = workspaces.get(26);
       for (const key of revenueYoyKeys) {
@@ -2088,9 +2100,7 @@ noscript { display: block; margin: 20px 0; padding: 15px; border: 1px solid var(
         row.insertAdjacentHTML("beforeend", marginPeriods.map(period => {
           const current = revenueSourceFor(key, period);
           const prior = priorYear.revenueSourceFor(key, period);
-          const change = current !== null && prior > 0 ? (current / prior - 1) * 100 : null;
-          const supported = Number.isFinite(change) && Math.abs(change) <= Number.MAX_SAFE_INTEGER / 100;
-          return marginCell(supported ? change : null, "percentage", period);
+          return marginCell(yearOverYearPercent(current, prior), "percentage", period);
         }).join(""));
       }
     }
@@ -2102,7 +2112,7 @@ noscript { display: block; margin: 20px 0; padding: 15px; border: 1px solid var(
         row.insertAdjacentHTML("beforeend", periods.map(period => {
           const month = period.months[0];
           const note = period.months.length === 1 && month < subscriptionDelayMonths ?
-            `${months[months.length + month - subscriptionDelayMonths]} FY26 cohort` : "";
+            `${months[months.length + month - subscriptionDelayMonths]} FY26` : "";
           return marginCell(sumComplete(period.months.map(index => carryover[key][index])), kind, period, note);
         }).join(""));
       }
@@ -2179,9 +2189,9 @@ noscript { display: block; margin: 20px 0; padding: 15px; border: 1px solid var(
       }
       const status = byId("revenue-scenario-status");
       if (linkedForecastUnavailable) {
-        status.textContent = "January volumes are linked, but the FY27 D2C forecast exceeds the supported range. Review FY27 growth, prices, and COGS assumptions.";
+        status.textContent = "January volumes are linked, but the FY27 forecast exceeds the supported range. Review FY27 growth, prices, and COGS assumptions.";
       } else if (revenueValid) {
-        const volumes = fiscalYear === 27 ? "Check December FY26 D2C volumes, January Practitioner volume" : "Check January volumes";
+        const volumes = fiscalYear === 27 ? "Check December FY26 D2C and practitioner volumes" : "Check January volumes";
         status.textContent = result.annualRevenue === null ?
           `Combined revenue is incomplete. ${volumes}, monthly growth rates, and ${yearLabel} prices for products with sales.` :
           "Combined revenue feeds Margins, Marketing Spend, and the Executive Summary. Kit shipments drive kit and postage costs.";
@@ -2352,19 +2362,22 @@ noscript { display: block; margin: 20px 0; padding: 15px; border: 1px solid var(
       }
     }
 
-    function grossMarginFor(period) {
-      return lastMarginResult ? marginPeriodValue(lastMarginResult, "margin", period) : null;
+    function marginValueFor(key, period) {
+      return lastMarginResult ? marginPeriodValue(lastMarginResult, key, period) : null;
     }
 
     function renderMarginYearOverYear() {
       const priorYear = workspaces.get(26);
-      const row = root.querySelector('[data-margin-row="marginYearOverYear"]');
-      row.querySelectorAll("td").forEach(cell => cell.remove());
-      row.insertAdjacentHTML("beforeend", marginPeriods.map(period => {
-        const current = grossMarginFor(period);
-        const prior = priorYear.grossMarginFor(period);
-        return marginCell(current === null || prior === null ? null : current - prior, "points", period, "FY27 minus FY26");
-      }).join(""));
+      for (const key of ["cogs", "margin"]) {
+        const row = root.querySelector(`[data-margin-row="${key}YearOverYear"]`);
+        row.querySelectorAll("td").forEach(cell => cell.remove());
+        row.insertAdjacentHTML("beforeend", marginPeriods.map(period => {
+          const current = marginValueFor(key, period);
+          const prior = priorYear.marginValueFor(key, period);
+          if (key === "cogs") return marginCell(yearOverYearPercent(current, prior), "percentage", period);
+          return marginCell(current === null || prior === null ? null : current - prior, "points", period);
+        }).join(""));
+      }
     }
 
     function renderMargins() {
@@ -2910,7 +2923,7 @@ noscript { display: block; margin: 20px 0; padding: 15px; border: 1px solid var(
     }
     render();
     return {
-      root, showWorkspace, canExport, grossMarginFor, renderMarginYearOverYear, revenueSourceFor, refreshPriorYearRevenue,
+      root, showWorkspace, canExport, marginValueFor, renderMarginYearOverYear, revenueSourceFor, refreshPriorYearRevenue,
       subscriptionCohorts: () => lastRevenueResult.currentCohorts,
       decemberKitVolume: key => lastRevenueResult.kitUnits[key].at(-1),
       closingActiveSubscribers: () => closingActiveSubscribers,
