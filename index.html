@@ -412,7 +412,7 @@ noscript { display: block; margin: 20px 0; padding: 15px; border: 1px solid var(
         <section class="section" id="revenue-partner-kits" aria-labelledby="revenue-partner-kits-title">
           <div class="section-heading"><div><h2 id="revenue-partner-kits-title">B2B Practitioner Forecast</h2><p data-fy26-only>Forecast all Practitioner tests together. Enter combined January kit sales and one set of monthly growth rates. Revenue is kits sold at the blended price.</p><p data-fy27-only>January practitioner kit sales match the prior December. Set growth rates from February onward. Revenue uses the current year's blended price.</p></div><span class="chip">Kits / month</span></div>
           <article class="panel table-panel"><div class="table-wrap" tabindex="0" role="region" aria-label="Combined Practitioner kit forecast by month with FY26 totals; scroll horizontally"><table class="data-table margin-table" id="partner-kit-forecast-table"></table></div></article>
-          <p class="footnote">February&ndash;December growth defaults to 5%. Enter 0% for no growth. Practitioner kits ship in the purchase month and are added to D2C shipments for COGS.</p>
+          <p class="footnote">February&ndash;December growth rates vary by month. Enter 0% for no growth. Practitioner kits ship in the purchase month and are added to D2C shipments for COGS.</p>
         </section>
         <section class="section" id="revenue-totals" aria-labelledby="revenue-totals-title">
           <div class="section-heading"><div><h2 id="revenue-totals-title">FY26 Revenue by Source</h2><p>D2C One-Time Tests and Subscriptions, followed by the B2B Practitioner Forecast.</p></div><span class="chip">$M &middot; USD</span></div>
@@ -674,7 +674,12 @@ noscript { display: block; margin: 20px 0; padding: 15px; border: 1px solid var(
   "sourceSheet": "Revenue",
   "sourceHash": "600ebacfc4819c180e830a9588578a9e4caf75bcf19e10da0aacde44f36364f4",
   "defaultKitPrice": 249,
-  "assumptions": {}
+  "assumptions": {
+    "kits": {
+      "practitionerTests": {"price":150,"january":4500,"growth":[null,4,5,4.5,5,4,5,5,4,5,6,3]}
+    }
+  },
+  "fy27Practitioner": {"price":155,"january":null,"growth":[null,4,5,4.5,4,4,5,5,4,3,6,2]}
 }
 </script>
 <script type="application/json" id="research-data">{"headline":5000000,"horizon":36,"internal":30,"sequencing":50,"external":20,"retailMargin":60}</script>
@@ -707,7 +712,11 @@ noscript { display: block; margin: 20px 0; padding: 15px; border: 1px solid var(
   let fy27Seed = readModel("fy27-data");
   try {
     const saved = JSON.parse(localStorage.getItem(fy27SeedKey));
-    if (saved?.opex && saved.revenue?.kits && saved.margins?.formulas && saved.research) fy27Seed = saved;
+    if (saved?.opex && saved.revenue?.kits && saved.margins?.formulas && saved.research) {
+      // Older seeds copied the prior year's practitioner inputs.
+      saved.revenue.kits.practitionerTests = fy27Seed?.revenue.kits.practitionerTests ?? revenueModel.fy27Practitioner;
+      fy27Seed = saved;
+    }
   } catch {
     // The portable file remains usable when browser storage is unavailable.
   }
@@ -764,6 +773,7 @@ noscript { display: block; margin: 20px 0; padding: 15px; border: 1px solid var(
     if (workspaces.has(year)) return workspaces.get(year);
     if (!fy27Seed) {
       fy27Seed = workspaces.get(26).snapshot();
+      fy27Seed.revenue.kits.practitionerTests = structuredClone(revenueModel.fy27Practitioner);
       try {
         localStorage.setItem(fy27SeedKey, JSON.stringify(fy27Seed));
       } catch {
@@ -818,7 +828,7 @@ noscript { display: block; margin: 20px 0; padding: 15px; border: 1px solid var(
   function download() {
     if (downloadButton.disabled) return;
     const fy26 = workspaces.get(26).snapshot();
-    const fy27 = fy27Seed ? getWorkspace(27).snapshot() : fy26;
+    const fy27 = getWorkspace(27).snapshot();
     refreshDownload();
     if (downloadButton.disabled) return;
     const clone = fileTemplate.cloneNode(true);
@@ -891,7 +901,7 @@ noscript { display: block; margin: 20px 0; padding: 15px; border: 1px solid var(
     const defaultRevenueAssumptions = {
       openingSubscribers: fiscalYear === 26 ? (baseline.revenue.openingSubscribers ?? null) : null,
       cancellationRate: baseline.revenue.cancellationRate ?? defaultCancellationRate,
-      kits: { ...defaultKits({ ...defaultJanuaryKits, [practitionerTests.key]: 4500 }), ...baseline.revenue.kits }
+      kits: { ...defaultKits(defaultJanuaryKits), ...baseline.revenue.kits }
     };
     const headcountMovements = [
       { key: "hires", label: "Hires", sign: 1 },
@@ -929,7 +939,8 @@ noscript { display: block; margin: 20px 0; padding: 15px; border: 1px solid var(
     let revenueValid = true;
     let revenueStorageWarning = false;
     let revenueInputs;
-    const revenueStorageKey = `tiny-health-finance-dashboard-3:revenue:v1:${yearStorageId}`;
+    const previousRevenueKey = `tiny-health-finance-dashboard-3:revenue:v1:${yearStorageId}`;
+    const revenueStorageKey = `tiny-health-finance-dashboard-3:revenue:v2:${yearStorageId}`;
     const revenueStatus = byId("revenue-save-status");
     const marginStorageKey = `tiny-health-finance-dashboard-3:margins:v1:${yearStorageId}`;
     const marginStatus = byId("margin-save-status");
@@ -2898,18 +2909,22 @@ noscript { display: block; margin: 20px 0; padding: 15px; border: 1px solid var(
       marginStatus.textContent = "Saved Margins data could not be loaded. Using this HTML file's values.";
     }
     try {
-      const saved = localStorage.getItem(revenueStorageKey);
+      const current = localStorage.getItem(revenueStorageKey);
+      const saved = current ?? localStorage.getItem(previousRevenueKey);
       if (saved) {
         const parsed = JSON.parse(saved);
         if (!Number.isInteger(parsed.version) || parsed.version < 1 || parsed.version > revenueModel.version) throw new Error("Invalid saved Revenue");
         const consolidatedD2c = parsed.version >= 2 && parsed.version < 8;
-        const consolidatedPractitioner = parsed.version >= 2 && parsed.version < 10;
         const savedKits = parsed.assumptions?.kits;
         const restored = {
           openingSubscribers: fiscalYear === 26 && parsed.version >= 14 ? parsed.assumptions?.openingSubscribers : null,
           cancellationRate: parsed.version < 15 ? defaultCancellationRate : parsed.assumptions?.cancellationRate,
           kits: parsed.assumptions && parsed.version < 10 ? migrateKitForecast(savedKits, parsed.version) : savedKits
         };
+        // Leave the previous save intact and migrate only non-B2B edits.
+        if (current === null && restored.kits) {
+          restored.kits[practitionerTests.key] = structuredClone(defaultRevenueAssumptions.kits[practitionerTests.key]);
+        }
         if (revenueErrorsFor(restored, savedProjectionOptions).length) throw new Error("Invalid saved Revenue");
         const prefillKeys = parsed.version < 11 ? kitCategories.map(({ key }) => key) : [subscriptions.key, practitionerTests.key];
         let skippedDefaults = parsed.version < 12 && prefillSavedKitGrowth(restored, prefillKeys, savedProjectionOptions);
@@ -2926,9 +2941,11 @@ noscript { display: block; margin: 20px 0; padding: 15px; border: 1px solid var(
           }
         }
         revenueState = restored;
-        revenueStatus.textContent = "Your saved browser Revenue scenario has been restored." +
+        if (current === null) saveRevenue();
+        if (!revenueStorageWarning) revenueStatus.textContent = (current === null ?
+          "B2B defaults applied. Other revenue edits were restored and the previous save was kept separately." :
+          "Your saved browser Revenue scenario has been restored.") +
           (consolidatedD2c ? " Former D2C product volumes were combined where possible. If old prices differed, One-Time Tests uses the default price." : "") +
-          (consolidatedPractitioner ? " Former Practitioner volumes were combined where possible. Enter a blended price. Missing months and increases from zero cannot be recreated from a growth rate." : "") +
           (parsed.version < 9 ? " Subscription purchases start at zero in this saved scenario." : "") +
           (parsed.version === 14 ? " Manual cancellation counts were replaced by the 5% monthly rate." : "") +
           (skippedDefaults ? " Some blank inputs were left unchanged to stay within the model's limits." : "");
