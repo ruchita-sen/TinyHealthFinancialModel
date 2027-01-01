@@ -1,125 +1,81 @@
-# Avante — FY27 Interactive Financial & Workforce Model
+# Tiny Health Financial Model
 
-A single-file, zero-dependency interactive FY27 operating model dashboard for **Avante** (`Avante Dashboard.html`), built to connect bottom-up enterprise revenue, AI unit-economics COGS, location-weighted Opex controllership, and cash runway in one portable browser workbook.
+An interactive, bottom-up financial model and unit-economics dashboard exploring **Tiny Health's** FY26–FY27 trajectory across D2C testing, `Tiny+` memberships, `Powered by Tiny` enterprise B2B, and the **$5M Microbiome Research Program**.
 
-**[Launch Live Dashboard →](https://ruchita-sen.github.io/avante-financial-model/)**
+**[View Live Dashboard →](https://ruchita-sen.github.io/TinyHealthFinancialModel/)**
 
-> **Disclaimer:** This financial model contains no Microsoft financial data. It is based on publicly available Avante data and modeling assumptions. Operating estimates use ending MRR as a monthly revenue planning proxy and do not represent booked GAAP revenue or a full cash-flow statement.
-
----
-
-## FY27 Baseline Snapshot
-
-Calculated from the embedded default assumptions (Jan–Dec FY27, USD):
-
-| Metric | Baseline Value | Notes |
-| --- | ---: | --- |
-| **FY27 Modeled Revenue** | **$18,918.7K** | Sum of Jan–Dec ending MRR (proxy) |
-| **FY27 Exit ARR (Dec)** | **$22,206.4K** | Dec ending MRR ($1,850.5K) × 12 |
-| **FY27 COGS** | **$3,847.1K** | Includes Shared Ops reclassification |
-| **FY27 Gross Profit** | **$15,071.6K** | Revenue minus COGS |
-| **FY27 Gross Margin %** | **79.7%** | Revenue-weighted (`(Rev − COGS) / Rev`) |
-| **FY27 Net Opex Spend** | **$17,823.3K** | Seattle ($14,027.0K) + NYC ($3,796.3K), excl. Shared Ops* |
-| **FY27 Operating Profit / (Loss)** | **−$2,751.7K** | Crosses slight operating breakeven in Dec (+$1.8K) |
-| **Blended Cost Per Head (CPH)** | **$319.7K** | $262.7K annual recurring + $57.0K one-time hiring |
-| **Closing Workforce (Dec)** | **78** | 61 Seattle + 17 New York (up from 68 opening) |
-| **Avg. Monthly Net Burn** | **$229.5K** | 12-month avg. of `max(0, −operating result)` |
-| **Implied Cash Runway** | **131 mo** | `$30.0M` starting cash ÷ avg. monthly net burn |
-
-*Subtotals and line items below reflect unrounded calculations and may differ slightly in the last decimal from rounded `$K` displays.*
+> **Disclaimer:** This is an independent, illustrative outside-in model built strictly from publicly available information and stated modeling assumptions. Tiny Health does not publicly disclose revenue, margins, headcount, or internal cost structures; all financial projections, pricing blends, and unit-cost figures are hypothetical estimates designed to demonstrate financial architecture and scenario modeling—not actual company financials.
 
 ---
 
-## Dashboard Workspaces
+## Company Snapshot (Public Context, Dec 2026)
 
-The application is organized into four linked, keyboard-navigable tabs (also accessible via URL hashes):
-
-### 1. Executive Summary (`#exec-summary`)
-- **8 Headline KPIs:** FY27 Revenue, Gross Margin %, COGS, Net Opex Spend, Blended CPH, Closing Workforce, Avg. Monthly Net Burn, and Cash Runway.
-- **FY27 Operating Statement:** Monthly (Jan–Dec) + full-year table reconciling Revenue, COGS, net Opex, and Operating Profit / (Loss).
-- **5 Live SVG Charts** (each paired with a collapsible `Monthly values` data table):
-  - Monthly MRR & MoM%
-  - Monthly COGS & MoM%
-  - Monthly Net Opex & MoM%
-  - New Logos, Churn & Closing Customers
-  - Net New MRR (green additions / red net losses; excludes opening-base repricing)
-
-### 2. Revenue (`#revenue`)
-- **Opening Balances:** Starting enterprise logos, starting employees touched, and derived rounded average employees per logo (`round(employees / logos)`).
-- **Editable Monthly Drivers:** New enterprise logos added, lost enterprise logos (churn), and monthly ARPU per employee (`$ USD`).
-- **Outputs:** Logo and employee roll-forwards, MRR bridge (beginning, new, lost, net new, ending), MoM% growth, FY27 Revenue, and December exit ARR. Closing customer/employee balances and gross new-logo additions feed automatically into **Margins / COGS**.
-
-### 3. Margins & COGS (`#margins`)
-- **Revenue & Gross Margin Roll-Up:** Linked monthly, quarterly (`Q1–Q4`), and `FY27` summary with revenue-weighted margins and consecutive-month percentage-point movement (`MoM pts`).
-- **Editable Unit-Economics Inputs:** AI inference query costs, monthly query-cost efficiency decline, per-logo audit/trend costs, Vault ingestion cost, infra/egress rates, fixed + variable monitoring and HIPAA/SOC 2 costs, Shared Ops allocation %, and monthly employee interaction rates (preserving 25% Oct/Nov open-enrollment peaks).
-- **Interactive COGS Model:** Expandable (`+` / `−`) formula rows showing the exact monthly calculation and underlying drivers for each line item.
-
-**FY27 Baseline COGS Composition:**
-
-| Group | Line Item | FY27 Total ($K) | Monthly Formula |
-| --- | --- | ---: | --- |
-| AI Inference for Carly | On-Demand Prompts | $126.9K | `Employees × Interaction% × Query Cost` |
-| AI Inference for Ava | Audits, Trend/GLP-1 & Prompts | $239.6K | `Logos × ($100 + $100 + 100 × Query Cost)` |
-| Vault & AI Infra | Vault Ingestion + Infra / Egress | $443.2K | `(Gross New Logos × $325) + (Employees × $0.08)` |
-| Monitoring | AI Monitoring & Observability | $234.2K | `$6K + (Employees × $0.03)` |
-| Security & EDI | Core HIPAA / SOC 2 Cloud & EDI | $504.3K | `$15K + (Employees × $0.06)` |
-| Shared Ops | Allocated Operations Workforce | $2,299.1K | `Closing HC × Allocation% × Ops CPH ÷ 12` |
-| **Total COGS** | | **$3,847.1K** | Sum of groups above (subtotals counted once) |
-
-### 4. Opex & Workforce Planning (`#opex`)
-- **CPH Analytics:** Category composition table (New York vs. Seattle vs. Total Blended), location-blended role economics bar chart, and filterable line-item CPH table (`Blended CPH`, `Seattle`, `New York`, or `All locations`) with full-dollar hover/focus tooltips.
-- **Assumptions Panel:** Editable Seattle/NYC headcount split, role mix allocation (validated to sum to 100%), and discretionary per-head overrides (T&E, Morale, Training/L&D, and one-time Computer Hardware).
-- **Headcount Forecast & Cost Plans:** Monthly hiring roll-forwards for Seattle and New York, net Opex MoM% multi-series chart, and monthly/quarterly/annual cost plans for Combined Avante (`#fy27-opex`), Seattle, and New York.
+- **Founded / HQ:** 2020 (launched 2022) · Austin, Texas
+- **Leadership:** Cheryl Sew Hoy (Co-founder & CEO), Donald Koo (Co-founder, Technology), Dr. Elisa Song (Chief Medical Officer), Kimberley Sukhum, PhD (Chief Science Officer)
+- **Funding:** $33M oversubscribed Series B led by B Capital (announced September 2026), bringing total funding to **$46M** alongside Black Opal Ventures, Denver Ventures, Pave Health Ventures, Alumni Ventures, Gaingels, Pari Passu Ventures, Spero Ventures, TheVentureCity, and Overwater Ventures
+- **Platform & Moat:** Shotgun metagenomic sequencing (120,000+ genomes down to strain level), age-stratified developmental reference models, and **TinyAI** trained on nearly 200,000 longitudinal gut and vaginal microbiome profiles
+- **Traction & Clinical Proof:** 6,000+ practitioners, 47 enterprise partners, `Powered by Tiny` B2B growing 4x YoY (with adult testing volume surpassing pediatric), 4 peer-reviewed scientific publications (including *Infant Restore* in *Pediatric Allergy and Immunology*, 2025), and a second RCT underway
+- **Research Initiative:** **$5M Microbiome Research Program** announced alongside Series B and opened for rolling applications in December 2026 ([tinyhealth.com/MRP](https://www.tinyhealth.com/MRP)), providing clinical/academic/enterprise partners with shotgun metagenomic sequencing, bioinformatics, longitudinal dataset access, and scientific guidance
 
 ---
 
-## Default Assumptions
+## Model Overview & Tabs
 
-| Module | Parameter | Default |
-| --- | --- | --- |
-| **Revenue** | Opening enterprise logos (Jan) | `75` (closing Dec: `103`) |
-| | Opening employees touched (Jan) | `385,000` (closing Dec: `528,724`) |
-| | Starting avg. employees / logo | `5,133` (rounded) |
-| | FY27 gross new logos / churn | `+33` new / `−5` churn (`+28` net) |
-| | Monthly ARPU (per employee) | `$3.50` across Jan–Dec |
-| **COGS** | January cost per query | `$0.30` |
-| | Monthly query-cost reduction | `1.5%` / month |
-| | Employee interaction rate | `5%` (Jan–Sep, Dec); `25%` (Oct–Nov peaks) |
-| | Scheduled audits / cost-trend analyses | `$100` each / logo / month |
-| | On-demand Ava queries | `100` queries / logo / month |
-| | Vault ingestion / AI infra egress | `$325` / new logo; `$0.08` / employee / mo |
-| | Monitoring / Security (HIPAA, SOC 2) | `$6K + $0.03/emp`; `$15K + $0.06/emp` |
-| | Shared Ops workforce allocation | `15%` of combined closing HC |
-| **Opex & CPH** | Location split (Seattle / New York) | `80%` / `20%` |
-| | Role mix (Eng / Sales / Ops / G&A) | `45%` / `30%` / `15%` / `10%` |
-| | Discretionary annual per head | T&E `$2.0K`, Morale `$0.5K`, Training `$0.5K` |
-| | One-time recruiting per hire | Bonus `$50K`*, Agency `$10K`*, Hardware `$3.0K` |
-| | FY27 hiring plan (Jan → Dec) | `13` hires, `2` attrition, `1` termination (`68 → 78` HC) |
+Built as a self-contained, single-file interactive web app (`index.html`) with embedded FY26 and FY27 datasets and real-time recalculation across five views:
 
-*\*New Hire Bonus ($50K) and Agency Fees ($10K) apply to Engineering, Sales/GTM, and Operations/CS only; G&A carries `$0` in those lines.*
+| Tab | What It Models |
+| :--- | :--- |
+| **Exec Summary** | Consolidated P&L KPIs, growth vs. profitability profile, and headline FY26–FY27 bridges |
+| **Revenue** | Bottom-up kit volumes and revenue recognition across D2C one-time tests, `Tiny+` multi-shipment subscriptions (with deferred revenue mechanics), and B2B (`Powered by Tiny`) |
+| **Margins** | Per-kit and total COGS breakdown—sequencing, lab diagnostics, 3PL pick-and-pack/storage, postage, bioinformatics/AI compute & storage, coaching, payment gateway fees, and allocated shared operations |
+| **Opex / Workforce** | Department-level headcount ramp, compensation per head (CPH), recruiting/onboarding one-time costs (bonuses, agency fees, hardware), marketing, and recurring G&A overhead |
+| **Microbiome Research (FY27)** | Dedicated tracking for the $5M Microbiome Research Program, modeled as incremental **R&D OpEx** rather than COGS to keep core commercial gross margins unskewed and avoid double-counting internal platform time |
+
+**Cross-Year Continuity:** FY27 January volumes link directly from FY26 December via `hasLinkedJanuary` so multi-year projections roll forward seamlessly without manual duplication.
 
 ---
 
-## Key Modeling Design & Accounting Notes
+## Headline Modeled Baseline (Illustrative)
 
-- **Avoiding Double-Counting of Shared Ops:** Opex deducts 100% of Operations-role costs (both recurring and one-time hiring, weighted by the Opex role mix and opening HC) via a negative `Shared Ops*` reclassification row. COGS re-imports only recurring blended Operations CPH (`$204.4K/yr` at defaults), multiplied by combined closing HC and the independent `Shared Ops allocation` (`15%`).
-- **Role & Location CPH Differences:** City CPH uses role-specific base payroll, bonus, benefits, stock comp, R&D AI inference (`$7K/yr` Eng vs. `$0.5K/yr` other roles), and SaaS licenses (`$5K/yr`). Seattle CPH (`$320.7K`) slightly exceeds NYC (`$315.9K`) in the baseline largely due to higher G&A compensation embedded in the Seattle column.
-- **Lineage & Scope:** Data embedded from `Avante Financial Model.xlsx` (`Revenue` and `COGS` worksheets; imported `20 Nov 2026, 01:58`) with no live Excel link. Source categories marked `Vendor / Contractor Payroll` are noted as separate from the CPH schedule.
-- **Known Simplifications:**
-  - Ending MRR is used as the monthly revenue proxy (no ASC 606 bookings/deferred revenue lag).
-  - Average monthly net burn treats profitable months (e.g., December `+$1.8K`) as `$0` burn; runway divides a static `$30.0M` starting cash balance by that average without working-capital, tax, capex, or financing timing adjustments.
-  - Using rounded starting employees per logo (`5,133`) introduces a minor residual relative to opening `employees / logos` (`5,133.33...`).
-  - January has no MoM% comparison on executive financial charts (Opex MoM% plots January at a `0%` baseline).
+| Metric | FY26 (Baseline Context) | FY27 (Modeled Projection) |
+| :--- | :---: | :---: |
+| **Total Kits Shipped** | ~140K | ~237K |
+| **GAAP Revenue** | ~$21.6M *(~$22M bookings)* | **$45.3M** |
+| **COGS** | — | **$25.0M** |
+| **OpEx** | — | **$31.9M** |
+| **Research Program Deployment** | — | **$1.7M** *(of $5.0M commitment)* |
+
+### Key Pricing Assumptions
+- **D2C One-Time Test:** `$210` blended net realized price *(vs. ~$249 public retail baseline list price, HSA/FSA eligible)*
+- **D2C `Tiny+` Subscription:** `$360` blended net realized price *(vs. ~$399/yr public retail list price)*
+- **B2B (`Powered by Tiny`):** `$199` blended wholesale/partner price per test
+- **Channel Mix Baseline:** 50/50 D2C vs. B2B directional mix
 
 ---
 
-## Usage, Persistence & Portability
+## Core Accounting & Modeling Choices
 
-- **Run Locally (Offline-Ready):** Download `Avante Dashboard.html` and open it in any modern browser. All data, styles, and JavaScript are embedded—no server, build step, or internet connection required.
-- **Auto-Save in Browser:** Edits persist automatically in `localStorage` under isolated module keys:
-  - `avante-financial-dashboard:v1:<documentId>` (Opex & CPH)
-  - `avante-financial-dashboard:margins:v1:<documentId>` (COGS)
-  - `avante-financial-dashboard:revenue:v1:<documentId>` (Revenue)
-- **Live Validation:** Invalid edits (e.g., role mix ≠ 100%, churn exceeding opening logos/employees, negative or out-of-range inputs) display inline alerts, block export, and preserve the last valid calculated state.
-- **Export Snapshot:** Click **Download HTML** to generate a portable `Avante Dashboard.html` containing your current edited assumptions baked into the embedded JSON blocks with a fresh `documentId`.
-- **Reset Controls:** Each editable tab includes an independent reset button restoring the values embedded in the HTML file without wiping changes in the other tabs.
+1. **Multi-Shipment Subscription Revenue:** `Tiny+` subscriptions include baseline testing and retests, requiring separation between upfront bookings/cash flow and recognized GAAP revenue across fulfillment windows.
+2. **Research Program Classification:** Incremental cash costs for the $5M Microbiome Research Program are classified under **R&D OpEx** (not COGS), excluding internal platform labor already captured in OpEx headcount to prevent double-counting.
+3. **Shared Operations Allocation:** A `15%` allocation (`sharedOpsAllocation`) reclassifies a portion of Operations headcount cost out of OpEx and into COGS to reflect direct fulfillment/customer-support delivery burden.
+4. **Payment Processing Fees:** Modeled at a `4%` `gatewayRate` across both years (with an additional per-transaction fixed fee parameter configurable by year).
+
+---
+
+## Known Editable Placeholders & Simplifications
+
+Because this dashboard doubles as an interactive sandbox, several baseline seeds are set conservatively or as easy-to-override placeholders in `index.html`:
+
+- `storagePerMonth` is seeded at `$1` (FY26) and `$2` (FY27) flat per month—replace with actual 3PL pallet/bin storage schedules when calibrating with real data.
+- `recurringOpexRates` sets Legal, Insurance, and Compliance at `$100K/month` each plus `$100K/year` Accounting (`$3.7M/year` combined).
+- `gatewayFeePerTransaction` is `$5/kit` in FY26 and `$0/kit` in FY27 (on top of the `4%` variable rate).
+- Shared Ops OpEx reclassification uses **opening** headcount (including one-time hiring costs), whereas the COGS add-back applies `15%` to **closing** headcount × recurring CPH only—worth aligning if reconciling to exact penny tie-outs.
+
+---
+
+## Repository Structure & Usage
+
+```text
+TinyHealthFinancialModel/
+├── index.html   # Complete self-contained dashboard (UI, logic, embedded FY26/FY27 data)
+└── README.md    # Methodology, public context, assumptions, and disclaimers
